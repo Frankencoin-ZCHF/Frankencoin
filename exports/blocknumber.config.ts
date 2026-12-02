@@ -58,6 +58,7 @@ export const BLOCKNUMBER: ChainBlockNumberMap = {
     ccipGovernance: 50558425,
     bridgedVotes: 50558425,
   },
+  // @deprecated Retired: CCIP lane removed from mainnet, no longer indexed. Kept so consumers stay type-conformant.
   [avalanche.id]: {
     chainId: avalanche.id,
 
@@ -76,6 +77,7 @@ export const BLOCKNUMBER: ChainBlockNumberMap = {
     ccipGovernance: 47958834,
     bridgedVotes: 47958834,
   },
+  // @deprecated Retired: CCIP lane removed from mainnet, no longer indexed. Kept so consumers stay type-conformant.
   [sonic.id]: {
     chainId: sonic.id,
 

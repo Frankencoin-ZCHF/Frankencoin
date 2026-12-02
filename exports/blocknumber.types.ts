@@ -34,8 +34,10 @@ export type ChainBlockNumberSide = {
     | typeof arbitrum.id
     | typeof optimism.id
     | typeof base.id
+    /** @deprecated Avalanche (43114) is retired (CCIP lane removed, no longer indexed). Kept for type conformance; may be removed in a later major release. */
     | typeof avalanche.id
     | typeof gnosis.id
+    /** @deprecated Sonic (146) is retired (CCIP lane removed, no longer indexed). Kept for type conformance; may be removed in a later major release. */
     | typeof sonic.id;
 
   // FCS
@@ -53,7 +55,9 @@ export type ChainBlockNumberMap = {
   [arbitrum.id]: ChainBlockNumberSide;
   [optimism.id]: ChainBlockNumberSide;
   [base.id]: ChainBlockNumberSide;
+  /** @deprecated Avalanche (43114) is retired (CCIP lane removed, no longer indexed). */
   [avalanche.id]: ChainBlockNumberSide;
   [gnosis.id]: ChainBlockNumberSide;
+  /** @deprecated Sonic (146) is retired (CCIP lane removed, no longer indexed). */
   [sonic.id]: ChainBlockNumberSide;
 };

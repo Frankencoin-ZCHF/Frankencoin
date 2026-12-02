@@ -30,8 +30,10 @@ export type ChainIdSide =
   | typeof arbitrum.id
   | typeof optimism.id
   | typeof base.id
+  /** @deprecated Avalanche (43114) is retired (CCIP lane removed, no longer indexed). Kept for type conformance; may be removed in a later major release. */
   | typeof avalanche.id
   | typeof gnosis.id
+  /** @deprecated Sonic (146) is retired (CCIP lane removed, no longer indexed). Kept for type conformance; may be removed in a later major release. */
   | typeof sonic.id;
 
 export type ChainId = ChainIdMain | ChainIdSide;
@@ -223,6 +225,7 @@ export type ChainAddressBase = {
   transferWithAuthorization: Address;
 };
 
+/** @deprecated Avalanche (43114) is retired (CCIP lane removed, no longer indexed). Kept for type conformance; may be removed in a later major release. */
 export type ChainAddressAvalanche = {
   // identifier
   chainId: typeof avalanche.id;
@@ -270,6 +273,7 @@ export type ChainAddressGnosis = {
   transferWithAuthorization: Address;
 };
 
+/** @deprecated Sonic (146) is retired (CCIP lane removed, no longer indexed). Kept for type conformance; may be removed in a later major release. */
 export type ChainAddressSonic = {
   // identifier
   chainId: typeof sonic.id;

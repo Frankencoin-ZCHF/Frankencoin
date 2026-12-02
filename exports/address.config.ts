@@ -170,6 +170,7 @@ export const ADDRESS: ChainAddressMap = {
     svZCHF: "0xa09EBdf8A01b9ef04149319D64F83b9C01a5b585",
     transferWithAuthorization: "0xc477AaB50E3b641f27c4814c1906864464Ad70D5",
   },
+  // @deprecated Retired: CCIP lane removed from mainnet, no longer indexed. Kept so consumers stay type-conformant.
   [avalanche.id]: {
     // identifier
     chainId: 43114,
@@ -215,6 +216,7 @@ export const ADDRESS: ChainAddressMap = {
     svZCHF: "0x6165946250dd04740ab1409217e95a4f38374fe9",
     transferWithAuthorization: "0xc477AaB50E3b641f27c4814c1906864464Ad70D5",
   },
+  // @deprecated Retired: CCIP lane removed from mainnet, no longer indexed. Kept so consumers stay type-conformant.
   [sonic.id]: {
     // identifier
     chainId: 146,
