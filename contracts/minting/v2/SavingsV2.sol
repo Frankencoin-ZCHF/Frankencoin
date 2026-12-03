@@ -9,6 +9,8 @@ import "./LeadrateV2.sol";
 /**
  * @title Savings
  *
+ * Deprecated! Latest Savings module is in ../../savings/Savings.sol
+ *
  * Module to enable savings based on a Leadrate ("Leitzins") module.
  *
  * As the interest rate changes, the speed at which 'ticks' are accumulated is
@@ -138,7 +140,7 @@ contract SavingsV2 is LeadrateV2 {
     /**
      * Withdraw up to 'amount' to the target address.
      * When trying to withdraw more than available, all that is available is withdrawn.
-     * Returns the acutally transferred amount.
+     * Returns the actually transferred amount.
      *
      * Fails if the funds in the account have not been in the account for long enough.
      */
