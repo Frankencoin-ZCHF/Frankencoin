@@ -13,6 +13,9 @@ import {IFCS, IFPS} from "./interfaces/IFCS.sol";
 import {FCSPrimaryRouter} from "./FCSPrimaryRouter.sol";
 
 /// @notice Primary ZCHF/FCS adapter. Does not use FCS.wrap/unwrap or modify FCS governance.
+/// @custom:deployment Ethereum mainnet: 0x747a076611A138ae063179800D43d8aE33b7E888
+///   (block 26042004, tx 0xf96e742772b488a83bc15c2e32d69c11ec3aeccff4e27ab5cadae523b3db70e6).
+///   Pool: ZCHF/FCS, id 0xe3f0ad7dca0383cfba29a090d994896d94d0391b451c08a54d4f13ddb4eb184c.
 contract FCSPrimaryHook is BaseTokenWrapperHook {
     using SafeERC20 for IERC20;
     using BeforeSwapDeltaLibrary for BeforeSwapDelta;

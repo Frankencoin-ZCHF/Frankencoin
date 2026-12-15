@@ -16,6 +16,8 @@ import {IFCS} from "./interfaces/IFCS.sol";
 
 /// @notice Single-pool, exact-input router. Pays the manager BEFORE the primary transformation.
 /// @dev No arbitrary payer, pool, hookData, approval, sweep or admin execution entry point.
+/// @custom:deployment Ethereum mainnet: 0xc056Bb03EB2eF7F86f570AAB52C8Fba13B3E8566
+///   (block 26042004, tx 0xf96e742772b488a83bc15c2e32d69c11ec3aeccff4e27ab5cadae523b3db70e6).
 contract FCSPrimaryRouter is IUnlockCallback {
     using SafeERC20 for IERC20;
     using BalanceDeltaLibrary for BalanceDelta;
