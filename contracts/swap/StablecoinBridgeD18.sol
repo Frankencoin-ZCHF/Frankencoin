@@ -32,6 +32,7 @@ contract StablecoinBridgeD18 {
     constructor(address other, address zchfAddress, uint256 limit_, uint256 horizon_) {
         chf = IERC20(other);
         zchf = IBasicFrankencoin(zchfAddress);
+        if (chf.decimals() != zchf.decimals()) revert UnsupportedToken(other);
         limit = limit_;
         horizon = horizon_;
     }
