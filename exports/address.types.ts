@@ -30,8 +30,10 @@ export type ChainIdSide =
   | typeof arbitrum.id
   | typeof optimism.id
   | typeof base.id
-  | typeof avalanche.id
   | typeof gnosis.id
+  /** @deprecated Avalanche (43114) is retired (CCIP lane removed, no longer indexed). Kept for type conformance; may be removed in a later major release. */
+  | typeof avalanche.id
+  /** @deprecated Sonic (146) is retired (CCIP lane removed, no longer indexed). Kept for type conformance; may be removed in a later major release. */
   | typeof sonic.id;
 
 export type ChainId = ChainIdMain | ChainIdSide;
@@ -47,8 +49,8 @@ export const SupportedChainsMap: { [K in ChainId]: SupportedChain | Chain } = {
   [arbitrum.id]: arbitrum,
   [optimism.id]: optimism,
   [base.id]: base,
-  [avalanche.id]: avalanche,
   [gnosis.id]: gnosis,
+  [avalanche.id]: avalanche,
   [sonic.id]: sonic,
 } as const;
 
@@ -190,7 +192,7 @@ export type ChainAddressOptimism = {
   ccipBridgedGovernance: Address;
   ccipBridgedSavings: Address;
   ccipRouter: Address;
-  
+
   // FCS
   governanceFactory: Address;
   bridgedVotes: Address;
@@ -219,7 +221,7 @@ export type ChainAddressBase = {
   ccipBridgedGovernance: Address;
   ccipBridgedSavings: Address;
   ccipRouter: Address;
-  
+
   // FCS
   governanceFactory: Address;
   bridgedVotes: Address;
@@ -235,29 +237,6 @@ export type ChainAddressBase = {
   transferWithAuthorization: Address;
 };
 
-export type ChainAddressAvalanche = {
-  // identifier
-  chainId: typeof avalanche.id;
-  chainSelector: string;
-
-  // ccip cross chain support
-  ccipTokenPool: Address;
-  ccipAdmin: Address;
-  ccipBridgedFrankencoin: Address;
-  ccipBridgedGovernance: Address;
-  ccipBridgedSavings: Address;
-  ccipRouter: Address;
-  
-  // FCS
-  governanceFactory: Address;
-  bridgedVotes: Address;
-  ccipGovernance: Address;
-  minterGovernance: Address;
-
-  // utils
-  transferWithAuthorization: Address;
-};
-
 export type ChainAddressGnosis = {
   // identifier
   chainId: typeof gnosis.id;
@@ -270,7 +249,7 @@ export type ChainAddressGnosis = {
   ccipBridgedGovernance: Address;
   ccipBridgedSavings: Address;
   ccipRouter: Address;
-  
+
   // FCS
   governanceFactory: Address;
   bridgedVotes: Address;
@@ -282,6 +261,31 @@ export type ChainAddressGnosis = {
   transferWithAuthorization: Address;
 };
 
+/** @deprecated Avalanche (43114) is retired (CCIP lane removed, no longer indexed). Kept for type conformance; may be removed in a later major release. */
+export type ChainAddressAvalanche = {
+  // identifier
+  chainId: typeof avalanche.id;
+  chainSelector: string;
+
+  // ccip cross chain support
+  ccipTokenPool: Address;
+  ccipAdmin: Address;
+  ccipBridgedFrankencoin: Address;
+  ccipBridgedGovernance: Address;
+  ccipBridgedSavings: Address;
+  ccipRouter: Address;
+
+  // FCS
+  governanceFactory: Address;
+  bridgedVotes: Address;
+  ccipGovernance: Address;
+  minterGovernance: Address;
+
+  // utils
+  transferWithAuthorization: Address;
+};
+
+/** @deprecated Sonic (146) is retired (CCIP lane removed, no longer indexed). Kept for type conformance; may be removed in a later major release. */
 export type ChainAddressSonic = {
   // identifier
   chainId: typeof sonic.id;
@@ -294,7 +298,7 @@ export type ChainAddressSonic = {
   ccipBridgedGovernance: Address;
   ccipBridgedSavings: Address;
   ccipRouter: Address;
-  
+
   // FCS
   governanceFactory: Address;
   bridgedVotes: Address;
@@ -311,7 +315,9 @@ export type ChainAddressMap = {
   [arbitrum.id]: ChainAddressArbitrum;
   [optimism.id]: ChainAddressOptimism;
   [base.id]: ChainAddressBase;
-  [avalanche.id]: ChainAddressAvalanche;
   [gnosis.id]: ChainAddressGnosis;
+  /** @deprecated Avalanche (43114) is retired (CCIP lane removed, no longer indexed). */
+  [avalanche.id]: ChainAddressAvalanche;
+  /** @deprecated Sonic (146) is retired (CCIP lane removed, no longer indexed). */
   [sonic.id]: ChainAddressSonic;
 };
