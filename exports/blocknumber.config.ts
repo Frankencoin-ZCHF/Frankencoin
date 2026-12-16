@@ -92,6 +92,19 @@ export const BLOCKNUMBER: ChainBlockNumberMap = {
     ccipGovernance: 50558425,
     bridgedVotes: 50558425,
   },
+  [gnosis.id]: {
+    chainId: gnosis.id,
+
+    // core
+    ccipBridgedFrankencoin: 40394536,
+    ccipBridgedSavings: 40678291,
+
+    // FCS
+    governanceFactory: 47958829,
+    minterGovernance: 47958834,
+    ccipGovernance: 47958834,
+    bridgedVotes: 47958834,
+  },
   // @deprecated Retired: CCIP lane removed from mainnet, no longer indexed. Kept so consumers stay type-conformant.
   [avalanche.id]: {
     chainId: avalanche.id,
@@ -105,19 +118,6 @@ export const BLOCKNUMBER: ChainBlockNumberMap = {
     minterGovernance: 93888083,
     ccipGovernance: 93888083,
     bridgedVotes: 93888083,
-  },
-  [gnosis.id]: {
-    chainId: gnosis.id,
-
-    // core
-    ccipBridgedFrankencoin: 40394536,
-    ccipBridgedSavings: 40678291,
-
-    // FCS
-    governanceFactory: 47958829,
-    minterGovernance: 47958834,
-    ccipGovernance: 47958834,
-    bridgedVotes: 47958834,
   },
   // @deprecated Retired: CCIP lane removed from mainnet, no longer indexed. Kept so consumers stay type-conformant.
   [sonic.id]: {
