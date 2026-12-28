@@ -14,7 +14,9 @@ import "../utils/Ownable.sol";
  * rates in a timely manner. The contract neither limits how far the rate can move nor rejects outdated rates. Users that
  * depend on a recent rate should check lastUpdated.
  *
- * The Frankencoin system does not rely on any oracles. This contract is intended to by used by external parties that
+ * The owner can appoint a confirmer, who can confirm that the current rate is still valid, but cannot change it.
+ *
+ * The Frankencoin system does not rely on any oracles. This contract is intended to be used by external parties that
  * choose to rely on the market maker's reporting. The Frankencoin system itself does not depend on this contract.
  */
 contract FrankencoinRateProvider is IRateProvider, Ownable {
@@ -24,9 +26,14 @@ contract FrankencoinRateProvider is IRateProvider, Ownable {
     /// @notice The timestamp of the most recent report.
     uint64 public lastUpdated;
 
+    /// @notice The address that is allowed to confirm the current rate, zero if there is none.
+    address public confirmer;
+
     event RateReported(uint256 rate);
+    event ConfirmerChanged(address indexed previousConfirmer, address indexed newConfirmer);
 
     error InvalidRate(uint256 rate);
+    error Unauthorized();
 
     /**
      * @notice Creates the rate provider with an initial rate of 1.00.
@@ -48,6 +55,18 @@ contract FrankencoinRateProvider is IRateProvider, Ownable {
      */
     function reportRate(uint256 newRate) external onlyOwner {
         _setRate(newRate);
+    }
+
+    /// @notice Appoints a new confirmer, replacing the previous one. Set to zero to remove the confirmer.
+    function setConfirmer(address newConfirmer) external onlyOwner {
+        emit ConfirmerChanged(confirmer, newConfirmer);
+        confirmer = newConfirmer;
+    }
+
+    /// @notice Confirms that the current rate is still valid, thereby refreshing lastUpdated without changing the rate.
+    function heartbeat() external {
+        if (msg.sender != confirmer) revert Unauthorized();
+        _setRate(rate);
     }
 
     function _setRate(uint256 newRate) internal {

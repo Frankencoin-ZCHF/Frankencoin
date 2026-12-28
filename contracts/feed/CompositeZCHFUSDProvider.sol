@@ -7,7 +7,7 @@ import "./IRateProvider.sol";
 import "./FrankencoinRateProvider.sol";
 
 /**
- * @title FrankencoinUSDRateProvider
+ * @title CompositeZCHFUSDProvider
  * @notice Quotes the ZCHF/USD rate, i.e. the value of one ZCHF in USD, with 18 decimals. It is calculated by multiplying
  * the ZCHF/CHF rate of the FrankencoinRateProvider with the CHF/USD rate of a Chainlink price feed.
  *

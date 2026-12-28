@@ -60,4 +60,47 @@ describe("FrankencoinRateProvider", () => {
     await provider.connect(alice).reportRate(rate);
     expect(await provider.getRate()).to.equal(rate);
   });
+
+  it("lets the confirmer refresh the timestamp without changing the rate", async () => {
+    const rate = ethers.parseEther("0.998");
+    await provider.connect(marketMaker).reportRate(rate);
+    await provider.connect(marketMaker).setConfirmer(alice.address);
+    await time.increase(3600);
+    await expect(provider.connect(alice).heartbeat())
+      .to.emit(provider, "RateReported")
+      .withArgs(rate);
+    expect(await provider.getRate()).to.equal(rate);
+    expect(await provider.lastUpdated()).to.equal(await time.latest());
+  });
+
+  it("emits an event when the confirmer changes", async () => {
+    await expect(provider.connect(marketMaker).setConfirmer(alice.address))
+      .to.emit(provider, "ConfirmerChanged")
+      .withArgs(ethers.ZeroAddress, alice.address);
+    await expect(provider.connect(marketMaker).setConfirmer(ethers.ZeroAddress))
+      .to.emit(provider, "ConfirmerChanged")
+      .withArgs(alice.address, ethers.ZeroAddress);
+  });
+
+  it("does not let the confirmer report rates or appoint a confirmer", async () => {
+    await provider.connect(marketMaker).setConfirmer(alice.address);
+    await expect(
+      provider.connect(alice).reportRate(INITIAL)
+    ).to.be.revertedWithCustomError(provider, "NotOwner");
+    await expect(
+      provider.connect(alice).setConfirmer(deployer.address)
+    ).to.be.revertedWithCustomError(provider, "NotOwner");
+  });
+
+  it("rejects heartbeats from others and from a removed confirmer", async () => {
+    await expect(
+      provider.connect(alice).heartbeat()
+    ).to.be.revertedWithCustomError(provider, "Unauthorized");
+    await provider.connect(marketMaker).setConfirmer(alice.address);
+    await provider.connect(alice).heartbeat();
+    await provider.connect(marketMaker).setConfirmer(ethers.ZeroAddress);
+    await expect(
+      provider.connect(alice).heartbeat()
+    ).to.be.revertedWithCustomError(provider, "Unauthorized");
+  });
 });

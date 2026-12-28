@@ -3,22 +3,22 @@ import { ethers } from "hardhat";
 import { time } from "@nomicfoundation/hardhat-network-helpers";
 import {
   FrankencoinRateProvider,
-  FrankencoinUSDRateProvider,
+  CompositeZCHFUSDProvider,
   TestPriceFeed,
 } from "../typechain";
 import { HardhatEthersSigner } from "@nomicfoundation/hardhat-ethers/signers";
 
-describe("FrankencoinUSDRateProvider", () => {
+describe("CompositeZCHFUSDProvider", () => {
   let marketMaker: HardhatEthersSigner;
   let zchfChf: FrankencoinRateProvider;
   let chfUsd: TestPriceFeed;
-  let provider: FrankencoinUSDRateProvider;
+  let provider: CompositeZCHFUSDProvider;
 
   const deployFeed = async (description: string, decimals: number, price: bigint) =>
     (await ethers.getContractFactory("TestPriceFeed")).deploy(description, decimals, price);
 
   const deployProvider = async (feed: TestPriceFeed) =>
-    (await ethers.getContractFactory("FrankencoinUSDRateProvider")).deploy(
+    (await ethers.getContractFactory("CompositeZCHFUSDProvider")).deploy(
       await zchfChf.getAddress(),
       await feed.getAddress()
     );
