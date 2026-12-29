@@ -1,10 +1,18 @@
 {
   "name": "@frankencoin/zchf",
-  "version": "0.3.33",
+  "version": "0.3.31",
   "description": "It shall support a wide range of collateralized minting methods that are governed by a democratic process.",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",
+  "files": [
+    "contracts",
+    "dist",
+    "exports",
+    "!contracts/**/artifacts",
+    "!contracts/test",
+    "!**/.DS_Store"
+  ],
   "directories": {
     "doc": "docs",
     "test": "tests"

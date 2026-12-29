@@ -67,7 +67,8 @@ export const ADDRESS: ChainAddressMap = {
 
     // amplifier
     uniswapAmplifier: "0xa1304E5Aaf83CDB7c2b367F50B99Bb0647ED8C58",
-    uniswapAmplifierPositionImplementation: "0x8746159D385f84CB550ab5aE015c0dDf6909b8f2",
+    uniswapAmplifierPositionImplementation:
+      "0x8746159D385f84CB550ab5aE015c0dDf6909b8f2",
 
     // utils
     svZCHF: "0xE5F130253fF137f9917C0107659A4c5262abf6b0",
@@ -153,7 +154,8 @@ export const ADDRESS: ChainAddressMap = {
 
     // amplifier
     uniswapAmplifier: "0x15CE921192ad967Eb65ea1cc508DfA21120F0d8F",
-    uniswapAmplifierPositionImplementation: "0xe839E25b52440DE580171B7a398E903c0E495e27",
+    uniswapAmplifierPositionImplementation:
+      "0xe839E25b52440DE580171B7a398E903c0E495e27",
   },
   [base.id]: {
     // identifier
@@ -182,28 +184,6 @@ export const ADDRESS: ChainAddressMap = {
     svZCHF: "0xa09EBdf8A01b9ef04149319D64F83b9C01a5b585",
     transferWithAuthorization: "0xc477AaB50E3b641f27c4814c1906864464Ad70D5",
   },
-  [avalanche.id]: {
-    // identifier
-    chainId: 43114,
-    chainSelector: "6433500567565415381",
-
-    // ccip
-    ccipTokenPool: "0x7CBac118B3F299f8BE1C3DBA66368D96B37D7743",
-    ccipAdmin: "0xdE4cB79A62fd4036Cadf6D71D23240dc4d7a484E",
-    ccipBridgedFrankencoin: "0xD4dD9e2F021BB459D5A5f6c24C12fE09c5D45553",
-    ccipBridgedGovernance: "0x4fF458f3Aa2c5cd970891909d72CF029939313ab",
-    ccipBridgedSavings: "0x8e7c2a697751a1cE7a8DB51f01B883A27c5c8325",
-    ccipRouter: "0xF4c7E640EdA248ef95972845a62bdC74237805dB",
-
-    // FCS
-    governanceFactory: "0xfAA056b2F8Fc00259aA1F07a537a869C67034684",
-    bridgedVotes: "0x3bc9575c1e41322de656ef93ef5cad9be9e90dcd",
-    ccipGovernance: "0x3b5f2ab37bd0679645289726146a5f653bfdcb52",
-    minterGovernance: "0x4655529a4bf8c26a97c2b7f6c044b69a2f98e73c",
-
-    // utils
-    transferWithAuthorization: "0xc477AaB50E3b641f27c4814c1906864464Ad70D5",
-  },
   [gnosis.id]: {
     // identifier
     chainId: 100,
@@ -227,6 +207,30 @@ export const ADDRESS: ChainAddressMap = {
     svZCHF: "0x6165946250dd04740ab1409217e95a4f38374fe9",
     transferWithAuthorization: "0xc477AaB50E3b641f27c4814c1906864464Ad70D5",
   },
+  // @deprecated Retired: CCIP lane removed from mainnet, no longer indexed. Kept so consumers stay type-conformant.
+  [avalanche.id]: {
+    // identifier
+    chainId: 43114,
+    chainSelector: "6433500567565415381",
+
+    // ccip
+    ccipTokenPool: "0x7CBac118B3F299f8BE1C3DBA66368D96B37D7743",
+    ccipAdmin: "0xdE4cB79A62fd4036Cadf6D71D23240dc4d7a484E",
+    ccipBridgedFrankencoin: "0xD4dD9e2F021BB459D5A5f6c24C12fE09c5D45553",
+    ccipBridgedGovernance: "0x4fF458f3Aa2c5cd970891909d72CF029939313ab",
+    ccipBridgedSavings: "0x8e7c2a697751a1cE7a8DB51f01B883A27c5c8325",
+    ccipRouter: "0xF4c7E640EdA248ef95972845a62bdC74237805dB",
+
+    // FCS
+    governanceFactory: "0xfAA056b2F8Fc00259aA1F07a537a869C67034684",
+    bridgedVotes: "0x3bc9575c1e41322de656ef93ef5cad9be9e90dcd",
+    ccipGovernance: "0x3b5f2ab37bd0679645289726146a5f653bfdcb52",
+    minterGovernance: "0x4655529a4bf8c26a97c2b7f6c044b69a2f98e73c",
+
+    // utils
+    transferWithAuthorization: "0xc477AaB50E3b641f27c4814c1906864464Ad70D5",
+  },
+  // @deprecated Retired: CCIP lane removed from mainnet, no longer indexed. Kept so consumers stay type-conformant.
   [sonic.id]: {
     // identifier
     chainId: 146,
