@@ -5,6 +5,14 @@
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",
+  "files": [
+    "contracts",
+    "dist",
+    "exports",
+    "!contracts/**/artifacts",
+    "!contracts/test",
+    "!**/.DS_Store"
+  ],
   "directories": {
     "doc": "docs",
     "test": "tests"
