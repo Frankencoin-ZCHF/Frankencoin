@@ -3,13 +3,13 @@
 pragma solidity ^0.8.0;
 
 import {AggregatorV3Interface} from "@chainlink/contracts-ccip/src/v0.8/shared/interfaces/AggregatorV3Interface.sol";
-import "./IRateProvider.sol";
-import "./FrankencoinRateProvider.sol";
+import "./ITimestampedRateProvider.sol";
 
 /**
  * @title CompositeZCHFUSDProvider
  * @notice Quotes the ZCHF/USD rate, i.e. the value of one ZCHF in USD, with 18 decimals. It is calculated by multiplying
- * the ZCHF/CHF rate of the FrankencoinRateProvider with the CHF/USD rate of a Chainlink price feed.
+ * a ZCHF/CHF rate with the CHF/USD rate of a Chainlink price feed. The ZCHF/CHF rate can come from a single
+ * FrankencoinRateProvider or from a MedianRateProvider that combines three of them.
  *
  * This contract has no owner and its two sources cannot be changed. It is as trustworthy as these sources.
  *
@@ -19,7 +19,7 @@ import "./FrankencoinRateProvider.sol";
 contract CompositeZCHFUSDProvider is IRateProvider {
 
     /// @notice The source of the ZCHF/CHF rate.
-    FrankencoinRateProvider public immutable ZCHF_CHF;
+    ITimestampedRateProvider public immutable ZCHF_CHF;
 
     /// @notice The source of the CHF/USD rate.
     AggregatorV3Interface public immutable CHF_USD;
@@ -33,7 +33,7 @@ contract CompositeZCHFUSDProvider is IRateProvider {
      * @param zchfChf The provider of the ZCHF/CHF rate
      * @param chfUsd The proxy address of the Chainlink CHF/USD price feed on the current chain
      */
-    constructor(FrankencoinRateProvider zchfChf, AggregatorV3Interface chfUsd) {
+    constructor(ITimestampedRateProvider zchfChf, AggregatorV3Interface chfUsd) {
         string memory description = chfUsd.description();
         if (keccak256(bytes(description)) != keccak256("CHF / USD")) revert UnexpectedFeed(description);
         ZCHF_CHF = zchfChf;

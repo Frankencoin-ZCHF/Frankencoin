@@ -2,7 +2,7 @@
 
 pragma solidity ^0.8.0;
 
-import "./IRateProvider.sol";
+import "./ITimestampedRateProvider.sol";
 import "../utils/Ownable.sol";
 
 /**
@@ -19,12 +19,12 @@ import "../utils/Ownable.sol";
  * The Frankencoin system does not rely on any oracles. This contract is intended to be used by external parties that
  * choose to rely on the market maker's reporting. The Frankencoin system itself does not depend on this contract.
  */
-contract FrankencoinRateProvider is IRateProvider, Ownable {
+contract FrankencoinRateProvider is ITimestampedRateProvider, Ownable {
 
     uint192 private rate;
 
     /// @notice The timestamp of the most recent report.
-    uint64 public lastUpdated;
+    uint64 public override lastUpdated;
 
     /// @notice The address that is allowed to confirm the current rate, zero if there is none.
     address public confirmer;

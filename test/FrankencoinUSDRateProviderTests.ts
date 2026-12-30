@@ -43,6 +43,21 @@ describe("CompositeZCHFUSDProvider", () => {
     expect(await provider.getRate()).to.equal(ethers.parseEther("1.188"));
   });
 
+  it("works with a median rate provider as source", async () => {
+    const factory = await ethers.getContractFactory("FrankencoinRateProvider");
+    const sources = [zchfChf, await factory.deploy(marketMaker.address), await factory.deploy(marketMaker.address)];
+    const [a, b, c] = await Promise.all(sources.map((s) => s.getAddress()));
+    const median = await (await ethers.getContractFactory("MedianRateProvider")).deploy(a, b, c);
+    const composite = await (
+      await ethers.getContractFactory("CompositeZCHFUSDProvider")
+    ).deploy(await median.getAddress(), await chfUsd.getAddress());
+
+    await sources[0].connect(marketMaker).reportRate(ethers.parseEther("0.5"));
+    expect(await composite.getRate()).to.equal(ethers.parseEther("1.15713955"));
+    await sources[1].connect(marketMaker).reportRate(ethers.parseEther("0.99"));
+    expect(await composite.getRate()).to.equal(ethers.parseEther("1.1455681545"));
+  });
+
   it("supports feeds with other decimals", async () => {
     const feed = await deployFeed("CHF / USD", 18, ethers.parseEther("1.2"));
     expect(await (await deployProvider(feed)).getRate()).to.equal(ethers.parseEther("1.2"));
